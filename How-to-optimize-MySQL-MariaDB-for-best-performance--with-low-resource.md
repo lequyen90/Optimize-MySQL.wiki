@@ -12,7 +12,8 @@ The InnoDB provides more flexible approach and each database information is kept
 Another benefit of this configuration is the fact that you can keep some of the database tables in a separate storage device. This can greatly improve the I/O load on your disks.
 
 The innodb_file_per_table is enabled by default in MySQL 5.6 and above. You can see that in /etc/my.cnf file. The directive looks like this:
-innodb_file_per_table=1
+
+`innodb_file_per_table=1`
 
 # Tip 3: Increase InoDB buffer pool size
 The InnoDB engine has a buffer pool used for caching data and indexes in memory. This of course will help your MySQL/MariaDB queries be executed significantly faster. Choosing the proper size here requires some very important decisions and good knowledge on your system’s memory consumption.
@@ -22,17 +23,20 @@ Rule: you should adjust InoDb buffer pool size = 80% RAM
 Example:
 
 Total Server RAM	Buffer pool with 80% rule	Remaining RAM
-1G	800MB	200MB
-16G	13G	3G
-32G	26G	6G
-64G	51G	13G
-128G	102G	26G
-256G	205G	51G
-512G	409G	103G
-1024G	819G	205G
+
+`1G	800MB	200MB`
+`16G	13G	3G`
+`32G	26G	6G`
+`64G	51G	13G`
+`128G	102G	26G`
+`256G	205G	51G`
+`512G	409G	103G`
+`1024G	819G	205G`
+
 At lower numbers, our 80% rule looks pretty reasonable.  However, as we get into large servers, it starts to seem less sane.  For the rule to hold true, it must mean that workload memory consumption increases in proportion to needed size of the buffer pool, but that usually isn’t the case.
 
-innodb_buffer_pool_size 800M
+`innodb_buffer_pool_size 800M`
+
 Tips 4: Set MySQL Max Connections
 The max_connections directive tells your server how many concurrent connections are permitted.  The connection is opened only for the time MySQL query is executed – after that it is closed and new connection can take its place.
 
@@ -92,6 +96,7 @@ mysql -e "show variables like 'query_cache_%'"
 | query_cache_type             | ON        |
 | query_cache_wlock_invalidate | OFF       |
 +------------------------------+-----------+
+
 You will have to add the following settings in the MySQL configuration file:
 
 query_cache_type = 1
